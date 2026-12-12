@@ -100,10 +100,11 @@ Das Startfenster hat drei Registerkarten:
 </p>
 
 - **Neues Spiel**: alle Optionen zum Anklicken, in fünf Gruppen (Welt, Wirtschaft, Gegner und
-  Gefahren – mit den Ereignissen –, Schiffe und Tempo, Landschaft der Inseln), dazu sechs Vorlagen:
+  Gefahren – mit den Ereignissen –, Schiffe und Tempo, Landschaft der Inseln), dazu sieben Vorlagen:
 
   | Vorlage | Einstellungen |
   |---|---|
+  | **Gross und fair** | alles grösser im Verhältnis des Originals: 1000 × 700 mit bis zu 50 Inseln, grosse Inseln, Schiffe ×2 (alle Schiffe, so dauern die Fahrten so lange wie auf der Originalkarte), Rohstoffe, Dörfer (4 + 4), Händler (doppelt so viele) und Piratenflotte (bis 8 Schiffe) passend zur grösseren Inselzahl, ehrgeizige Gegner, Turbo 16-fach und F8 32-fach; die Wirtschaft genau wie im Original und keine Erleichterungen. Einwohner ×N fehlt bewusst: die Steuern steigen, die Freischalt-Schwellen kommen mit weniger Häusern, die Betriebskosten bleiben – ein Vorteil, kein grösseres Spiel |
   | **Alles gross** | 1000 × 700, gigantische Inseln, viele Rohstoffe, 7 + 7 Dörfer, dreimal so viele Händler, Gegner wie „Schwer“ und ehrgeizig mit 60 000 Gold, Piraten greifen an mit bis zu 8 Schiffen, Einwohner ×5, Lager ×5, 8 Laderäume je Schiff, Produktion und Schiffe ×2, Turbo 16-fach und F8 32-fach, alle Inseln erkundet, dein Gold 50 000 |
   | **Für Kampagnen** | grosse Karte und Turbo 16-fach, F8 32-fach, alles andere wie im Szenario vorgesehen |
   | **Riesenwelt** | 2000 × 1400 für die Karten der [Riesenwelt](#riesenwelt), Schiffe ×2 für die langen Seewege, Turbo 16-fach und F8 32-fach, alles andere wie im Szenario vorgesehen |
@@ -375,7 +376,7 @@ anno1602-extensions/
 │   ├── test-patcher.ps1           Prüfung ohne Spiel: lädt die exe als Abbild, prüft jede Patchstelle und die Ereignisse (755 Prüfungen)
 │   ├── test-islands.ps1           Inselschmiede mit allen Inseldateien des Spiels: Flüsse, Berge, Vulkan, Riesen-Inseln, Heimatinsel (30 Prüfungen)
 │   ├── check-scenarios.ps1        prüft gebaute Szenarien, Zufalls- und Tagesabenteuer (-Reproduce)
-│   └── test-install.ps1           installiert und entfernt echt, in einer Testumgebung, auch über get.ps1 (47 Prüfungen)
+│   └── test-install.ps1           installiert und entfernt echt, in einer Testumgebung, auch über get.ps1 (48 Prüfungen)
 ├── dev/                           Hilfen für die Entwicklung
 │   ├── check-game.ps1             zeigt die gepatchten Werte im laufenden Spiel (nur lesend)
 │   ├── check-islands.ps1          Inseln, Erz und Fruchtbarkeit im laufenden Spiel

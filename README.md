@@ -100,10 +100,11 @@ The launcher window has three tabs (on a German Windows: *Neues Spiel*, *Weiters
 </p>
 
 - **New game**: every option as a click, in five groups (World, Economy, Rivals and dangers – with
-  the events –, Ships and speed, Landscape of the islands), plus six presets:
+  the events –, Ships and speed, Landscape of the islands), plus seven presets:
 
   | Preset | Settings |
   |---|---|
+  | **Big and fair** (*Gross und fair*) | everything bigger in the proportions of the original: 1000 × 700 with up to 50 islands, large islands, ships ×2 (every ship, so voyages take as long as on the original map), resources, natives (4 + 4 villages), traders (twice as many) and pirate fleet (up to 8 ships) matched to the larger number of islands, ambitious rivals, turbo 16× and F8 32×; the economy exactly as in the original and no aids. Residents ×N is left out on purpose: taxes rise, the unlock thresholds come with fewer houses, running costs stay – an advantage, not a bigger game |
   | **Everything big** (*Alles gross*) | 1000 × 700, giant islands, lots of resources, 7 + 7 villages, three times as many traders, rivals like "Hard" and ambitious with 60,000 gold, pirates attack with up to 8 ships, residents ×5, storage ×5, 8 cargo holds per ship, production and ships ×2, turbo 16× and F8 32×, all islands explored, your gold 50,000 |
   | **For campaigns** (*Für Kampagnen*) | big map and turbo 16×, F8 32×, everything else as the scenario intends |
   | **Giant world** (*Riesenwelt*) | 2000 × 1400 for the [giant world](#giant-world) maps, ships ×2 for the long sea routes, turbo 16× and F8 32×, everything else as the scenario intends |
@@ -366,7 +367,7 @@ anno1602-extensions/
 │   ├── test-patcher.ps1           offline test: maps the game's exe as an image, checks every patch site and the events (755 checks)
 │   ├── test-islands.ps1           island forge with all island files of the game: rivers, mountains, volcano, giant islands, home island (30 checks)
 │   ├── check-scenarios.ps1        checks built scenarios, random and daily adventures (-Reproduce)
-│   └── test-install.ps1           installs and removes for real, in a sandbox, also through get.ps1 (47 checks)
+│   └── test-install.ps1           installs and removes for real, in a sandbox, also through get.ps1 (48 checks)
 ├── dev/                           helpers for development
 │   ├── check-game.ps1             shows the patched values in the running game (read only)
 │   ├── check-islands.ps1          islands, ore and fertility of the running game

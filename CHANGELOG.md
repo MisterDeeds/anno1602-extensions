@@ -3,6 +3,23 @@
 All versions are for Anno 1602 History Edition (Ubisoft Connect), single player. Details, addresses and test runs:
 [docs/FINDINGS.md](docs/FINDINGS.md).
 
+## 3.8.0 – 2026-12-12
+
+- **New preset "Big and fair" (*Gross und fair*)**: everything bigger, in the proportions of the original, for a real
+  challenge without an advantage.
+  - The world: 1000 × 700 with up to 50 islands and large islands.
+  - Ships ×2, for every ship (rivals, traders and pirates too), so voyages take as long as on the original map.
+  - Resources, natives (4 + 4 villages), free traders (twice as many) and the pirate fleet (up to 8 ships) grow with
+    the larger number of islands.
+  - The rivals are ambitious, so their towns grow along in the bigger world.
+  - Turbo 16× and F8 32×.
+  - The economy stays exactly as in the original: residents, production, storage, cargo, costs, taxes, radius, mines,
+    fertility, disasters, exploring, the home island.
+  - Residents ×N is left out on purpose. Each resident eats, drinks and pays taxes, so taxes would rise with it. The
+    unlock thresholds (e.g. gold mine from 150 citizens) would come with fewer houses, while running costs stay the
+    same – an advantage, not a bigger game.
+- Tests: `tests/test-install.ps1` 48 checks (the preset changes the world and no economy option).
+
 ## 3.7.2 – 2026-11-28
 
 - **Fix: the tool sometimes stopped right after "Now start Anno 1602 …" with "You cannot call a method on a

@@ -200,6 +200,9 @@ try {
     # The set in the program folder is English now (the last installation).
     Test-That 'chapters off: every chapter of the set back in Own Scenarios, setting saved' ($offLine -match ', 0 locked' -and $offLine -match 'UnlockChapters=0' -and @($titles.en | Where-Object { $_ -match ' \d+ - ' -and -not (Test-Path -LiteralPath (Join-Path $own "$_.szs")) }).Count -eq 0)
     Test-That 'click test: patcher started, no exception' ($clickText -match 'START powershell .*anno-patcher\.ps1' -and $clickText -notmatch 'Exception|Fehler')
+    # 3.8: the preset "Big and fair" makes the world bigger, never the economy, and switches no aid on.
+    $fair = "$(@(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $new 'launcher.ps1') -PrintArgs -AppDataFolder $app 2>&1 | Where-Object { "$_" -like 'big-fair: *' })[0])"
+    Test-That "preset Big and fair: bigger world, economy as in the original ($fair)" ($fair -match '-IslandSize Large' -and $fair -match '-ShipSpeed 2' -and $fair -match '-PirateFleet Large' -and $fair -notmatch '(^| )-(Residents|Production|Storage|BuildCost|Upkeep|Taxes|Radius|Fertility|Mines|Disasters|Explored|HomeIsland|StartGold|RivalGold|Cargo|Rivers|Mountains|Volcanoes)( |$)')
     # 3.7: the island map opens with the game (on by default) and with its button.
     $mapStarts = @($clicks | Where-Object { $_ -like 'START powershell*-File*island-map.ps1*' }).Count
     $afterButton = ($clickText -split '--- Open island map', 2)[1]

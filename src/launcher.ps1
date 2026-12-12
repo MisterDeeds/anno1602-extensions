@@ -40,8 +40,8 @@ param(
     [Parameter(DontShow)][switch]$SyncChapters,
     # For testing only: folder of the full chapter set instead of the program folder's scenarios subfolder.
     [Parameter(DontShow)][string]$ChapterFolder = '',
-    # For testing only: print the anno-patcher.ps1 arguments for the defaults, "Everything big",
-    # "For campaigns" and the saved choice (one line each) and exit without showing the window.
+    # For testing only: print the anno-patcher.ps1 arguments for the defaults, the presets
+    # and the saved choice (one line each) and exit without showing the window.
     [Parameter(DontShow)][switch]$PrintArgs,
     # For testing only: print the savegame list of the "Continue" tab (one line each) and exit.
     [Parameter(DontShow)][switch]$PrintSaves,
@@ -253,6 +253,16 @@ $Relaxed = @{
     Pirates = 'Off'; Disasters = 'Off'; StartGold = '100000'; Residents = '2'; Production = '2'; Storage = '3'
     BuildCost = '0.5'; Upkeep = '0.5'; Taxes = '2'; Radius = '1.5'; Turbo = '16'; Ultra = '32'
     Rivers = 'Off'; Mountains = 'Edge'; Volcanoes = 'Off'; Explored = 'All'; HomeIsland = 'Perfect'
+}
+
+# "Big and fair" (3.8): everything bigger in the proportions of the original. Twice the map with up to 50 islands, large
+# islands, ships twice as fast (every ship, so voyages take as long as on the original map), resources, natives, traders
+# and pirate fleet matched to the larger number of islands, ambitious rivals. The economy stays as in the original
+# (residents, production, costs, taxes, radius, mines, fertility, disasters): residents x N would raise the taxes and reach
+# the unlock thresholds with fewer houses while running costs stay the same - an advantage, not a bigger game.
+$BigFair = @{
+    World = '1000x700'; Islands = 'More'; IslandSize = 'Large'; Resources = 'More'; Natives = 'More'; Traders = 'More'
+    RivalGrowth = 'Ambitious'; PirateFleet = 'Large'; ShipSpeed = '2'; Turbo = '16'; Ultra = '32'
 }
 
 # "Tough test": the rivals at their strongest (since 3.4 also ambitious) with lots of gold, strong pirates with a huge
@@ -490,7 +500,8 @@ function Sync-Chapters([bool]$unlock) {
 
 if ($PrintArgs) {
     'default: ' + ((Get-PatcherArgs (Complete-Choice @{})) -join ' ')
-    'everything-big: ' + ((Get-PatcherArgs (Complete-Choice $EverythingBig)) -join ' ')
+    'big-fair: ' + ((Get-PatcherArgs (Complete-Choice $BigFair)) -join ' ')
+    'everything-big: ' +((Get-PatcherArgs (Complete-Choice $EverythingBig)) -join ' ')
     'campaigns: ' + ((Get-PatcherArgs (Complete-Choice $ForCampaigns)) -join ' ')
     'giant-world: ' + ((Get-PatcherArgs (Complete-Choice $GiantWorld)) -join ' ')
     'saved: ' + ((Get-PatcherArgs (Complete-Choice $saved)) -join ' ')
@@ -676,6 +687,7 @@ Set-Selection (Complete-Choice $saved)
 $presetRow = New-ButtonRow $pageNew
 $presetLabel = New-Label (Txt 'Presets:' 'Vorlagen:') $true 9 0
 $presetRow.Controls.Add($presetLabel)
+$buttonFair = New-Button (Txt 'Big and fair' 'Gross und fair') $presetRow
 $buttonBig = New-Button (Txt 'Everything big' 'Alles gross') $presetRow
 $buttonCampaigns = New-Button (Txt 'For campaigns' 'Für Kampagnen') $presetRow
 $buttonGiant = New-Button (Txt 'Giant world' 'Riesenwelt') $presetRow
@@ -683,11 +695,13 @@ $buttonRelaxed = New-Button (Txt 'Relaxed' 'Gemütlich') $presetRow
 $buttonTough = New-Button (Txt 'Tough test' 'Harte Probe') $presetRow
 $buttonDefaults = New-Button (Txt 'Reset to defaults' 'Alles auf Standard') $presetRow
 $presetTips = New-Object Windows.Forms.ToolTip
-$presetTips.SetToolTip($buttonBig, (Txt 'Big world, giant islands, lots of everything, strong and ambitious rivals, turbo 16×' 'Grosse Welt, gigantische Inseln, von allem viel, starke und ehrgeizige Gegner, Turbo 16-fach'))
+$presetTips.SetToolTip($buttonFair, (Txt 'Everything bigger, the balance of the original: twice the map, large islands, ships twice as fast for the longer voyages, more natives, traders and pirates, ambitious rivals; economy as in the original, no aids' 'Alles grösser, das Gleichgewicht des Originals: doppelte Karte, grosse Inseln, Schiffe doppelt so schnell für die längeren Wege, mehr Dörfer, Händler und Piraten, ehrgeizige Gegner; Wirtschaft wie im Original, keine Erleichterungen'))
+$presetTips.SetToolTip($buttonBig,(Txt 'Big world, giant islands, lots of everything, strong and ambitious rivals, turbo 16×' 'Grosse Welt, gigantische Inseln, von allem viel, starke und ehrgeizige Gegner, Turbo 16-fach'))
 $presetTips.SetToolTip($buttonCampaigns, (Txt 'Big campaign maps and turbo; everything else as the scenario intends' 'Grosse Kampagnenkarten und Turbo; alles andere wie im Szenario vorgesehen'))
 $presetTips.SetToolTip($buttonGiant, (Txt 'Giant world 2000 × 1400 for the World Empire campaign: five island realms, ships twice as fast, turbo; everything else as the scenario intends' 'Riesenwelt 2000 × 1400 für die Kampagne Weltreich: fünf Inselreiche, Schiffe doppelt so schnell, Turbo; alles andere wie im Szenario vorgesehen'))
 $presetTips.SetToolTip($buttonRelaxed, (Txt 'Build in peace: cheap buildings, more taxes, every crop everywhere, no pirates, no disasters, no rivers, mountains at the coast' 'In Ruhe bauen: günstige Gebäude, mehr Steuern, jede Pflanze überall, keine Piraten, keine Katastrophen, keine Flüsse, Berge am Rand'))
 $presetTips.SetToolTip($buttonTough, (Txt 'Rivals at their strongest and ambitious, strong pirates with a huge fleet, more disasters' 'Gegner in Höchstform und ehrgeizig, starke Piraten mit riesiger Flotte, mehr Katastrophen'))
+$buttonFair.Add_Click({ Set-Selection (Complete-Choice $BigFair) })
 $buttonBig.Add_Click({ Set-Selection (Complete-Choice $EverythingBig) })
 $buttonCampaigns.Add_Click({ Set-Selection (Complete-Choice $ForCampaigns) })
 $buttonGiant.Add_Click({ Set-Selection (Complete-Choice $GiantWorld) })
